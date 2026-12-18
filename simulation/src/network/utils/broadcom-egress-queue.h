@@ -54,6 +54,7 @@ namespace ns3 {
 		virtual Ptr<Packet> DoDequeue(void);
 		virtual Ptr<const Packet> DoPeek(void) const;
 		double m_maxBytes; //total bytes limit
+		bool m_strictLowPrioQ2; // if true, queue 2 is strict-low priority
 		uint32_t m_bytesInQueue[fCnt];
 		uint32_t m_bytesInQueueTotal;
 		uint32_t m_rrlast;

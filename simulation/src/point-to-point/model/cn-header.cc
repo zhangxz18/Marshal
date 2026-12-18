@@ -31,7 +31,7 @@ namespace ns3 {
 
 NS_OBJECT_ENSURE_REGISTERED (CnHeader);
 
-CnHeader::CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t ecnbits, uint16_t qfb, uint16_t total)
+CnHeader::CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t ecnbits, uint32_t qfb, uint32_t total)
   : m_fid(fid), m_qIndex(qIndex), m_qfb(qfb), m_ecnBits(ecnbits), m_total(total)
 {
   //NS_LOG_LOGIC("CN got the flow id " << std::hex << m_fid.hi << "+" << m_fid.lo << std::dec);
@@ -62,12 +62,12 @@ void CnHeader::SetQindex (const uint8_t qIndex)
 	m_qIndex = qIndex;
 }
 
-void CnHeader::SetQfb (uint16_t q)
+void CnHeader::SetQfb (uint32_t q)
 {
   m_qfb = q;
 }
 
-void CnHeader::SetTotal (uint16_t total)
+void CnHeader::SetTotal (uint32_t total)
 {
 	m_total = total;
 }
@@ -88,12 +88,12 @@ uint8_t CnHeader::GetQindex () const
 	return m_qIndex;
 }
 
-uint16_t CnHeader::GetQfb () const
+uint32_t CnHeader::GetQfb () const
 {
   return m_qfb;
 }
 
-uint16_t CnHeader::GetTotal() const
+uint32_t CnHeader::GetTotal() const
 {
 	return m_total;
 }
@@ -131,7 +131,8 @@ void CnHeader::Print (std::ostream &os) const
 }
 uint32_t CnHeader::GetSerializedSize (void)  const
 {
-  return 8;
+  //return 8;
+  return 12;
 }
 void CnHeader::Serialize (Buffer::Iterator start)  const
 {
@@ -144,8 +145,10 @@ void CnHeader::Serialize (Buffer::Iterator start)  const
   start.WriteU8(m_qIndex);
   start.WriteU16(m_fid);
   start.WriteU8(m_ecnBits);
-  start.WriteU16(m_qfb);
-  start.WriteU16(m_total);
+  //start.WriteU16(m_qfb);
+  //start.WriteU16(m_total);
+  start.WriteU32(m_qfb);
+  start.WriteU32(m_total);
   //NS_LOG_LOGIC("CN Seriealized as " << std::hex << hibyte << "+" << lobyte << std::dec);
 }
 
@@ -164,8 +167,10 @@ uint32_t CnHeader::Deserialize (Buffer::Iterator start)
   m_qIndex = start.ReadU8();
   m_fid = start.ReadU16();
   m_ecnBits = start.ReadU8();
-  m_qfb = start.ReadU16();
-  m_total = start.ReadU16();
+  //m_qfb = start.ReadU16();
+  //m_total = start.ReadU16();
+  m_qfb = start.ReadU32();
+  m_total = start.ReadU32();
 
   //m_qfb = static_cast<uint8_t>(lobyte>>24);
   //m_qIndex = lobyte & 0x00FFFFFFLLU;

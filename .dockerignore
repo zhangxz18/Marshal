@@ -1,0 +1,59 @@
+# Keep Docker build context minimal for current Dockerfile
+# (which only needs requirements.txt)
+*
+!requirements.txt
+!requirements_docker.txt
+!Dockerfile
+!.dockerignore
+
+# Common VCS / editor metadata
+.git
+.git/**
+.vscode
+.idea
+
+# Python / build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.o
+
+# Project-specific generated outputs (from .gitignore)
+fct.txt
+fct*.txt
+*.tr
+pfc.txt
+pfc*.txt
+qlen.txt
+qlen*.txt
+queuedump_*.txt
+*.supp
+compile_commands.json
+temp/
+
+traffic_gen/*_100ms.txt
+traffic_gen/tmp_traffic.txt
+traffic_gen/Web_traffic50.txt
+traffic_gen/Web_traffic80.txt
+traffic_gen/trace_generator_to_yiran/flow_*.txt
+traffic_gen/trace_generator_to_yiran/tracefile.dat
+
+simulation/upload.sh
+simulation/result/
+simulation/cmresult/
+simulation/mix/burstflow*.txt
+simulation/mix/a.out
+simulation/mix/*_100ms.txt
+simulation/mix/output/
+simulation/mix/CacheFCT/Cache_traffic80_100ms.txt
+simulation/mix/HadoopFCT/Hadoop_traffic50_incast20_100ms.txt
+simulation/mix/HadoopFCT/Hadoop_traffic80_100ms.txt
+simulation/mix/WebFCT/Web_traffic80_100ms.txt
+simulation/mix/deadlocktest/result/
+simulation/mix/FillPipeTest/*/result/
+analysis/trace_reader
+simulation/large_scale_result/
+simulation/large_scale_result_nodcqcn/

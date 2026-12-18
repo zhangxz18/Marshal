@@ -162,6 +162,7 @@ protected:
   bool m_qcnEnabled;
   bool m_dynamicth;
   uint32_t m_pausetime;	//< Time for each Pause
+public:
   bool m_paused[qCnt];	//< Whether a queue paused
 
   //qcn

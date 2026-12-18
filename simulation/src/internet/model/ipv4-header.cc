@@ -83,7 +83,7 @@ Ipv4Header::SetTos (uint8_t tos)
 void
 Ipv4Header::SetDscp (DscpType dscp)
 {
-  m_tos &= 0x3; // Clear out the DSCP part, retain 2 bits of ECN
+  m_tos &= 0x7; // Clear out the DSCP part, retain 2 bits of ECN
   m_tos |= dscp;
 }
 
@@ -94,11 +94,25 @@ Ipv4Header::SetEcn (EcnType ecn)
   m_tos |= ecn;
 }
 
+void Ipv4Header::SetLastPacket (bool is_last)
+{
+  if (is_last)
+    m_tos |= 0x04;
+  else
+    m_tos &= 0xFB;
+}
+
+bool
+Ipv4Header::IsLastPacket (void) const
+{
+  return (m_tos & 0x04) != 0;
+}
+
 Ipv4Header::DscpType
 Ipv4Header::GetDscp (void) const
 {
   // Extract only first 6 bits of TOS byte, i.e 0xFC
-  return DscpType (m_tos & 0xFC);
+  return DscpType (m_tos & 0xF8);
 }
 
 std::string

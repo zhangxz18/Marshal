@@ -12,12 +12,12 @@ namespace ns3 {
 	NS_OBJECT_ENSURE_REGISTERED(qbbHeader);
 
 	qbbHeader::qbbHeader(uint16_t pg)
-		: m_pg(pg), sport(0), dport(0), flags(0), m_seq(0)
+		: m_pg(pg), sport(0), dport(0), flags(0), m_seq(0), m_forceTs(false)
 	{
 	}
 
 	qbbHeader::qbbHeader()
-		: m_pg(0), sport(0), dport(0), flags(0), m_seq(0)
+		: m_pg(0), sport(0), dport(0), flags(0), m_seq(0), m_forceTs(false)
 	{}
 
 	qbbHeader::~qbbHeader()
@@ -44,8 +44,18 @@ namespace ns3 {
 		NS_ASSERT_MSG(IntHeader::mode == 1, "qbbHeader cannot SetTs when IntHeader::mode != 1");
 		ih.ts = ts;
 	}
+	void qbbHeader::SetForceTs(bool forceTs){
+		m_forceTs = forceTs;
+	}
+	bool qbbHeader::GetForceTs() const{
+		return m_forceTs;
+	}
 	void qbbHeader::SetCnp(){
 		flags |= 1 << FLAG_CNP;
+	}
+	void qbbHeader::SetCnp_TCD(uint8_t t)
+	{
+		flags |= t << FLAG_CNP;
 	}
 	void qbbHeader::SetIntHeader(const IntHeader &_ih){
 		ih = _ih;
@@ -69,12 +79,21 @@ namespace ns3 {
 	}
 
 	uint64_t qbbHeader::GetTs() const {
-		NS_ASSERT_MSG(IntHeader::mode == 1, "qbbHeader cannot GetTs when IntHeader::mode != 1");
-		return ih.ts;
+		NS_ASSERT_MSG(IntHeader::mode == 1 || IntHeader::mode == IntHeader::POSEIDON, "qbbHeader cannot GetTs when IntHeader::mode != 1");
+		if (IntHeader::mode == 1)
+			return ih.ts;
+		else if (IntHeader::mode == IntHeader::POSEIDON)
+			return ih.poseidon_pts;
+		return 0;
 	}
 	uint8_t qbbHeader::GetCnp() const{
 		return (flags >> FLAG_CNP) & 1;
 	}
+
+	uint8_t qbbHeader::GetCnp_TCD() const{
+                return (flags >> FLAG_CNP) & 3;
+        }
+
 
 	TypeId
 		qbbHeader::GetTypeId(void)
@@ -96,7 +115,7 @@ namespace ns3 {
 	}
 	uint32_t qbbHeader::GetSerializedSize(void)  const
 	{
-		return GetBaseSize() + IntHeader::GetStaticSize();
+		return GetBaseSize() + (m_forceTs ? sizeof(ih.ts) : IntHeader::GetStaticSize());
 	}
 	uint32_t qbbHeader::GetBaseSize() {
 		qbbHeader tmp;
@@ -112,7 +131,11 @@ namespace ns3 {
 		i.WriteU32(m_seq);
 
 		// write IntHeader
-		ih.Serialize(i);
+		if (m_forceTs) {
+			i.WriteU64(ih.ts);
+		} else {
+			ih.Serialize(i);
+		}
 	}
 
 	uint32_t qbbHeader::Deserialize(Buffer::Iterator start)

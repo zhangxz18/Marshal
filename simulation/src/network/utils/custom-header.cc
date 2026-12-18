@@ -93,13 +93,19 @@ uint32_t CustomHeader::GetSerializedSize (void) const{
 		if (l3Prot == 0x6) // TCP
 			len += tcp.length * 4;
 		else if (l3Prot == 0x11) // UDP
-			len += GetUdpHeaderSize();
+			len += 8 + sizeof(udp.pg) + sizeof(udp.seq) +
+			       ((m_tos & IPV4_PATH_PROBE) ? sizeof(udp.ih.ts) : IntHeader::GetStaticSize());
 		else if (l3Prot == 0xFC || l3Prot == 0xFD)
-			len += GetAckSerializedSize();
+			len += sizeof(ack.sport) + sizeof(ack.dport) + sizeof(ack.flags) +
+			       sizeof(ack.pg) + sizeof(ack.seq) +
+			       ((m_tos & IPV4_PATH_PROBE) ? sizeof(ack.ih.ts) : IntHeader::GetStaticSize());
 		else if (l3Prot == 0xFF)
-			len += 8;
+			//len += 8;
+			len += 12;
 		else if (l3Prot == 0xFE)
 			len += 9;
+		else if (l3Prot == 0xFA)
+			len += GetRfpSerializedSize();
 	}
 	return len;
 }
@@ -166,8 +172,10 @@ void CustomHeader::Serialize (Buffer::Iterator start) const{
 		  i.WriteU8(cnp.qIndex);
 		  i.WriteU16(cnp.fid);
 		  i.WriteU8(cnp.ecnBits);
-		  i.WriteU16(cnp.qfb);
-		  i.WriteU16(cnp.total);
+		  //i.WriteU16(cnp.qfb);
+		  //i.WriteU16(cnp.total);
+		  i.WriteU32(cnp.qfb);
+                  i.WriteU32(cnp.total);
 	  }else if (l3Prot == 0xFC || l3Prot == 0xFD){ // ACK or NACK
 		  i.WriteU16(ack.sport);
 		  i.WriteU16(ack.dport);
@@ -179,6 +187,11 @@ void CustomHeader::Serialize (Buffer::Iterator start) const{
 		  i.WriteU32 (pfc.time);
 		  i.WriteU32 (pfc.qlen);
 		  i.WriteU8 (pfc.qIndex);
+	  }else if (l3Prot == 0xFA){ // rfp
+	  	i.WriteU16(rfp.fid);
+		i.WriteU8(rfp.qIndex);
+		i.WriteU32(rfp.delta_nout);
+		i.WriteU32(rfp.pps);
 	  }
   }
 }
@@ -293,31 +306,47 @@ CustomHeader::Deserialize (Buffer::Iterator start)
 		  // SeqTsHeader
 		  udp.seq = i.ReadNtohU32 ();
 		  udp.pg =  i.ReadNtohU16 ();
-		  if (getInt)
+		  if (m_tos & IPV4_PATH_PROBE)
+			  udp.ih.ts = i.ReadU64();
+		  else if (getInt)
 			  udp.ih.Deserialize(i);
 
-		  l4Size = GetUdpHeaderSize();
+		  l4Size = 8 + sizeof(udp.pg) + sizeof(udp.seq) +
+			   ((m_tos & IPV4_PATH_PROBE) ? sizeof(udp.ih.ts) : IntHeader::GetStaticSize());
 	  }else if (l3Prot == 0xFF){
 		  cnp.qIndex = i.ReadU8();
 		  cnp.fid = i.ReadU16();
 		  cnp.ecnBits = i.ReadU8();
-		  cnp.qfb = i.ReadU16();
-		  cnp.total = i.ReadU16();
-		  l4Size = 8;
+		  //cnp.qfb = i.ReadU16();
+		  //cnp.total = i.ReadU16();
+		  //l4Size = 8;
+		  cnp.qfb = i.ReadU32();
+                  cnp.total = i.ReadU32();
+                  l4Size = 12;
 	  }else if (l3Prot == 0xFC || l3Prot == 0xFD){ // ACK or NACK
 		  ack.sport = i.ReadU16();
 		  ack.dport = i.ReadU16();
 		  ack.flags = i.ReadU16();
 		  ack.pg = i.ReadU16();
 		  ack.seq = i.ReadU32();
-		  if (getInt)
+		  if (m_tos & IPV4_PATH_PROBE)
+			  ack.ih.ts = i.ReadU64();
+		  else if (getInt)
 			  ack.ih.Deserialize(i);
-		  l4Size = GetAckSerializedSize();
+		  l4Size = sizeof(ack.sport) + sizeof(ack.dport) + sizeof(ack.flags) +
+			   sizeof(ack.pg) + sizeof(ack.seq) +
+			   ((m_tos & IPV4_PATH_PROBE) ? sizeof(ack.ih.ts) : IntHeader::GetStaticSize());
 	  }else if (l3Prot == 0xFE){ // PFC
 		  pfc.time = i.ReadU32 ();
 		  pfc.qlen = i.ReadU32 ();
 		  pfc.qIndex = i.ReadU8 ();
 		  l4Size = 9;
+	  } else if (l3Prot == 0xFA){ // rfp
+	  	rfp.fid = i.ReadU16();
+	  	rfp.qIndex = i.ReadU8();
+	  	rfp.delta_nout = i.ReadU32();
+		rfp.pps = i.ReadU32();
+		l4Size = GetRfpSerializedSize();
 	  }
   }
 
@@ -328,6 +357,18 @@ uint8_t CustomHeader::GetIpv4EcnBits (void) const{
 	return m_tos & 0x3;
 }
 
+bool CustomHeader::GetIpv4IsLast(void) const{
+	return (m_tos & 0x04) != 0;
+}
+
+bool CustomHeader::GetIpv4IsPathProbe(void) const{
+	return (m_tos & IPV4_PATH_PROBE) != 0;
+}
+
+bool CustomHeader::GetIpv4IsBwProbe(void) const{
+	return (m_tos & IPV4_BW_PROBE) != 0;
+}
+
 uint32_t CustomHeader::GetAckSerializedSize(void){
 	return sizeof(ack.sport) + sizeof(ack.dport) + sizeof(ack.flags) + sizeof(ack.pg) + sizeof(ack.seq) + IntHeader::GetStaticSize();
 }
@@ -336,9 +377,12 @@ uint32_t CustomHeader::GetUdpHeaderSize(void){
 	return 8 + sizeof(udp.pg) + sizeof(udp.seq) + IntHeader::GetStaticSize();
 }
 
+uint32_t CustomHeader::GetRfpSerializedSize(void){
+	return sizeof(rfp.fid) +  sizeof(rfp.qIndex) + sizeof(rfp.delta_nout) + sizeof(rfp.pps);
+}
+
 uint32_t CustomHeader::GetStaticWholeHeaderSize(void){
 	return 14 + 20 + GetUdpHeaderSize();
 }
 
 } // namespace ns3
-

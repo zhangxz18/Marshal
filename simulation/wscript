@@ -117,6 +117,7 @@ def options(opt):
     opt.load('compiler_cxx')
     opt.load('cflags')
     opt.load('gnu_dirs')
+    opt.load('clang_compilation_database', tooldir=['waf-tools'])
 
     opt.add_option('--cwd',
                    help=('Set the working directory for a program.'),
@@ -279,7 +280,8 @@ def _check_nonfatal(conf, *args, **kwargs):
 
 def configure(conf):
     conf.load('relocation', tooldir=['waf-tools'])
-
+    conf.load('clang_compilation_database', tooldir=['waf-tools'])
+    
     # attach some extra methods
     conf.check_nonfatal = types.MethodType(_check_nonfatal, conf)
     conf.check_compilation_flag = types.MethodType(_check_compilation_flag, conf)
@@ -619,6 +621,71 @@ def add_examples_programs(bld):
 
 def add_scratch_programs(bld):
     all_modules = [mod[len("ns3-"):] for mod in bld.env['NS3_ENABLED_MODULES']]
+
+    def configure_astra_fap_program(obj):
+        astra = bld.path.find_dir('../../astra-sim')
+        if astra is None:
+            return
+
+        astra_srcs = []
+        for pattern in [
+            'astra-sim/system/*.cc',
+            'astra-sim/workload/*.cc',
+            'astra-sim/system/astraccl/*.cc',
+            'astra-sim/system/astraccl/native_collectives/*.cc',
+            'astra-sim/system/astraccl/native_collectives/logical_topology/*.cc',
+            'astra-sim/system/astraccl/native_collectives/collective_algorithm/*.cc',
+            'astra-sim/system/astraccl/custom_collectives/*.cc',
+            'astra-sim/system/scheduling/*.cc',
+            'astra-sim/common/*.cc',
+            'extern/graph_frontend/chakra/src/third_party/utils/*.cc',
+            'extern/graph_frontend/chakra/schema/protobuf/*.cc',
+            'extern/graph_frontend/chakra/src/feeder_v3/*.cpp',
+            'extern/remote_memory_backend/analytical/*.cc',
+        ]:
+            astra_srcs += astra.ant_glob(pattern)
+
+        obj.source = list(obj.source) + astra_srcs
+        obj.includes = [
+            '#',
+            astra.abspath(),
+            os.path.join(astra.abspath(), 'extern/graph_frontend/chakra'),
+            os.path.join(astra.abspath(), 'extern/graph_frontend/chakra/schema/protobuf'),
+            os.path.join(astra.abspath(), 'extern/graph_frontend/chakra/src/third_party/utils'),
+            os.path.join(astra.abspath(), 'extern/helper'),
+            os.path.join(astra.abspath(), 'extern/helper/fmt/include'),
+            os.path.join(astra.abspath(), 'extern/helper/spdlog/include'),
+        ]
+        conda_prefix = os.environ.get('CONDA_PREFIX')
+        if conda_prefix:
+            obj.includes.append(os.path.join(conda_prefix, 'include'))
+            obj.libpath = getattr(obj, 'libpath', []) + [
+                os.path.join(conda_prefix, 'lib')
+            ]
+            pkg_env = dict(os.environ)
+            pkg_paths = [os.path.join(conda_prefix, 'lib', 'pkgconfig')]
+            if pkg_env.get('PKG_CONFIG_PATH'):
+                pkg_paths.append(pkg_env['PKG_CONFIG_PATH'])
+            pkg_env['PKG_CONFIG_PATH'] = os.pathsep.join(pkg_paths)
+            try:
+                protobuf_flags = subprocess.check_output(
+                    ['pkg-config', '--libs', '--cflags', 'protobuf'],
+                    env=pkg_env
+                ).decode('utf-8')
+                for flag in shlex.split(protobuf_flags):
+                    if flag.startswith('-I'):
+                        obj.includes.append(flag[2:])
+                    elif flag.startswith('-L'):
+                        obj.libpath = getattr(obj, 'libpath', []) + [flag[2:]]
+                    elif flag.startswith('-l'):
+                        obj.lib = getattr(obj, 'lib', []) + [flag[2:]]
+                    else:
+                        obj.cxxflags = getattr(obj, 'cxxflags', []) + [flag]
+            except Exception:
+                obj.lib = getattr(obj, 'lib', []) + ['protobuf']
+        obj.cxxflags = getattr(obj, 'cxxflags', []) + ['-std=c++17']
+        obj.lib = getattr(obj, 'lib', []) + ['yaml-cpp', 'pthread']
+
     for filename in os.listdir("scratch"):
         if filename.startswith('.') or filename == 'CVS':
 	    continue
@@ -629,6 +696,8 @@ def add_scratch_programs(bld):
             obj.target = filename
             obj.name = obj.target
             obj.install_path = None
+            if filename == 'astra_fap':
+                configure_astra_fap_program(obj)
         elif filename.endswith(".cc"):
             name = filename[:-len(".cc")]
             obj = bld.create_ns3_program(name, all_modules)
@@ -1172,4 +1241,3 @@ def lcov_report(bld):
             raise SystemExit(1)
     finally:
         os.chdir("..")
-

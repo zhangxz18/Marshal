@@ -1,0 +1,44 @@
+#ifndef COMMON_H
+#define COMMON_H
+
+#define CC_MODE_FILLPIPE 21
+#define CC_MODE_FPCC_Receiver_Feedback 22
+#define CC_MODE_FPCC_COMBINEW 24
+
+// #define CC_MODE_PowerTCP 31
+#define CC_MODE_POSEIDON 32
+#define CC_MODE_SWIFT 41
+#define CC_MODE_MPRDMA 51
+#define CC_MODE_FALCON 61
+#define CC_MODE_STRACK 71
+#define CC_MODE_NSCC 81
+
+#define LB_MODE_ACKRATE 4
+#define LB_MODE_DELAYPS 5
+#define LB_MODE_DEFICIT 6
+#define LB_MODE_MPRDMA 51
+#define LB_MODE_REPS 52
+#define LB_MODE_FALCON 61
+#define LB_MODE_STRACK 71
+
+#define ROUTING_MODE_ECMP 0
+#define ROUTING_MODE_RPS 1
+#define ROUTING_MODE_PKTRR 2
+#define ROUTING_MODE_ECMPwIPID 3
+#define ROUTING_MODE_AR 4
+
+// #define PRINT_RTT
+
+enum FPCC_MODE {
+    FPCC_CWND_MODE = 0,
+    FPCC_RATE_MODE = 1,
+    FPCC_CWND_RATE_MODE = 2
+};
+
+enum MP_WINDOW_MODE {
+    MP_WINDOW_MODE_PER_PATH = 0,
+    MP_WINDOW_MODE_SHARED = 1,
+    MP_WINDOW_MODE_BOTH = 2
+};
+
+#endif // COMMON_H

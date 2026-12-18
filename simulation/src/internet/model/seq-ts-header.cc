@@ -31,10 +31,16 @@ namespace ns3 {
 NS_OBJECT_ENSURE_REGISTERED (SeqTsHeader);
 
 SeqTsHeader::SeqTsHeader ()
-  : m_seq (0)
+  : m_seq (0),
+    m_pg (0),
+    m_forceTs (false)
 {
-	if (IntHeader::mode == 1)
+	if (IntHeader::mode == 1){
 		ih.ts = Simulator::Now().GetTimeStep();
+	}
+	else if (IntHeader::mode == IntHeader::POSEIDON){
+		ih.poseidon_pts = Simulator::Now().GetTimeStep();
+	}
 }
 
 void
@@ -59,11 +65,30 @@ SeqTsHeader::GetPG (void) const
 	return m_pg;
 }
 
+void
+SeqTsHeader::SetForceTs (bool forceTs)
+{
+	m_forceTs = forceTs;
+	if (forceTs) {
+		ih.ts = Simulator::Now().GetTimeStep();
+	}
+}
+
+bool
+SeqTsHeader::GetForceTs (void) const
+{
+	return m_forceTs;
+}
+
 Time
 SeqTsHeader::GetTs (void) const
 {
-	NS_ASSERT_MSG(IntHeader::mode == 1, "SeqTsHeader cannot GetTs when IntHeader::mode != 1");
-	return TimeStep (ih.ts);
+	NS_ASSERT_MSG(IntHeader::mode == 1 || IntHeader::mode == IntHeader::POSEIDON, "SeqTsHeader cannot GetTs when IntHeader::mode != 1");
+	if (IntHeader::mode == 1)
+		return TimeStep (ih.ts);
+	else if (IntHeader::mode == IntHeader::POSEIDON)
+		return TimeStep (ih.poseidon_pts);
+	return TimeStep (0);
 }
 
 TypeId
@@ -90,7 +115,7 @@ SeqTsHeader::Print (std::ostream &os) const
 uint32_t
 SeqTsHeader::GetSerializedSize (void) const
 {
-	return GetHeaderSize();
+	return 6 + (m_forceTs ? sizeof(ih.ts) : IntHeader::GetStaticSize());
 }
 uint32_t SeqTsHeader::GetHeaderSize(void){
 	return 6 + IntHeader::GetStaticSize();
@@ -104,7 +129,11 @@ SeqTsHeader::Serialize (Buffer::Iterator start) const
   i.WriteHtonU16 (m_pg);
 
   // write IntHeader
-  ih.Serialize(i);
+  if (m_forceTs) {
+    i.WriteU64(ih.ts);
+  } else {
+    ih.Serialize(i);
+  }
 }
 uint32_t
 SeqTsHeader::Deserialize (Buffer::Iterator start)
