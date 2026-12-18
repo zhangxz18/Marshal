@@ -1,0 +1,213 @@
+.waf-*
+.*
+!.dockerignore
+!.gitignore
+*.pyc
+build
+*.o
+fct.txt
+*.tr
+pfc.txt
+qlen.txt
+*.supp
+compile_commands.json
+temp
+
+traffic_gen/*_100ms.txt
+traffic_gen/tmp_traffic.txt
+traffic_gen/Web_traffic50.txt
+traffic_gen/Web_traffic80.txt
+traffic_gen/trace_generator_to_yiran/flow_*.txt
+traffic_gen/trace_generator_to_yiran/tracefile.dat
+
+fct*.txt
+qlen*.txt
+pfc*.txt
+
+queuedump_*.txt
+simulation/upload.sh
+simulation/result
+simulation/cmresult
+simulation/mix/burstflow*.txt
+simulation/mix/a.out
+simulation/mix/*_100ms.txt
+simulation/mix/output
+simulation/mix/CacheFCT/Cache_traffic80_100ms.txt
+simulation/mix/deadlockre
+!simulation/mix/deadlockre/*.sh
+simulation/mix/HadoopFCT/Hadoop_traffic50_incast20_100ms.txt
+simulation/mix/HadoopFCT/Hadoop_traffic80_100ms.txt
+simulation/mix/WebFCT/Web_traffic80_100ms.txt
+simulation/mix/deadlocktest/result
+simulation/mix/FillPipeTest/*/result
+simulation/mix/MultipathTest/*/result
+analysis/trace_reader
+simulation/large_scale_result
+simulation/large_scale_result_nodcqcn
+otherpapers
+simulation/mix/MultipathEval
+simulation/run_mpeval_*.sh
+prompt.md
+simulation/mix/MultipathEval_allreduce320_64MB
+simulation/mix/MultipathEval_allreduce64_old_new_applimit
+tmp
+pull_remote.sh
+simulation/mix/MultipathEvalRemote/
+simulation/mix/reproduce_readme_7alg_figures_clean/
+
+simulation/mix/mpeval_nsdi27/*/result
+simulation/mix/mpeval_nsdi27_rxbuf_*/**/result/
+simulation/simulation/result/
+simulation/mix/mpeval_old
+simulation/mix/mpeval_nsdi27_100ms_partial_20260825
+simulation/mix/mpeval_nsdi27/**/result
+simulation/mix/mpeval_nsdi27/stage_xformer_incast_tp4_dp2_pp4_ep2_r64_it1_os1
+simulation/mix/mpeval_nsdi27_hetero/*/result
+simulation/mix/mpeval_nsdi27_scalability/*/result
+simulation/mix/mpeval_nsdi27_scalability/figures
+simulation/mix/mpeval_nsdi27_parameter_sensitivity/*/result/
+simulation/mix/mpeval_nsdi27_rtt_fairness/*/result/
+simulation/mix/mpeval_nsdi27_eqds_rts/*/result/
+simulation/mix/mpeval_nsdi27_eqds_rts_paced/*/result/
+simulation/mix/mpeval_nsdi27_eqds_htsim_spray/*/result/
+
+# Lossy transport experiment outputs
+simulation/mix/mpeval_nsdi27_lossy_transport_750KB/*/result/
+simulation/mix/mpeval_nsdi27_lossy_transport_750KB/figures/
+simulation/mix/mpeval_nsdi27_lossy_transport_750KB_aborted_egress/*/result/
+
+# PFC-enabled transport rerun outputs
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB/*/result/
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB/figures/
+/FAP_figure_redraw_handoff_20260914.tar.gz
+
+# Isolated MP-RDMA figure rerun outputs
+simulation/mix/MultipathTest/mprdma_figure_rerun_20260915/**/result/
+
+simulation/mix/MultipathTest/mprdma_figure_scheduler1_20260915/**/result/
+
+# Superseded unchanged-scheduler rerun; retain local artifacts only
+simulation/mix/MultipathTest/mprdma_figure_rerun_20260915/
+# Execution logs for the active scheduler rerun
+simulation/mix/MultipathTest/mprdma_figure_scheduler1_20260915/*.log
+
+# Full-transport PFC FCT workload rerun
+simulation/mix/mpeval_nsdi27_fct_lossless_full_20260915/*/result/
+simulation/mix/mpeval_nsdi27_fct_lossless_full_20260915/figures/
+simulation/mix/mpeval_nsdi27_fct_lossless_full_20260915/*.log
+
+# Lossless full-transport rerun after RX retirement fix
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/*/result/
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/figures/
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/*.log
+
+# Full transport incast64 buffer sweep
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/*/h320_incast_os1_s1/result/
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/figures/
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/*.log
+
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/extended_falcon_10s/*/h320_incast_os1_s1/result/
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/figure_inputs/
+
+# Incast64 Falcon target = min(80% buffer, 600KB)
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/*/h320_incast_os1_s1/result/
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/figures/
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/*.log
+
+# Generated run summaries and validation results
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/validation*.json
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/summary*.csv
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/validation*.json
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_20260915/summary*.csv
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/validation*.json
+simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/summary*.csv
+simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/rto320_validation.json
+
+# Alltoall OS1 NIC buffer sweep outputs
+simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/*/h320_alltoall_os1_s1/result/
+simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/figures/
+simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/*.log
+simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/summary.csv
+simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/validation.json
+
+# Incast32 buffer sweep outputs
+simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/*/h320_incast_os1_s1/result/
+simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/figures/
+simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/*.log
+simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/summary.csv
+simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/validation.json
+
+# UET fixed-RTO incast64 outputs
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/**/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/figures/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/*.log
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/summary.csv
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/validation.json
+
+# Resource NACK incast64 outputs
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/**/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/figures/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/*.log
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/summary.csv
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/validation.json
+
+# UET 100 base RTT incast outputs
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/**/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/figures/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/*.log
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/summary.csv
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/validation.json
+
+# Temporary cwnd-bypass experiment outputs
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/**/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/figures/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/runtime/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/*.log
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/summary.csv
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/validation.json
+
+# UET snd_una bypass experiment outputs
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/**/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/figures/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/runtime/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/*.log
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/summary.csv
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/validation.json
+
+# Generated experiment build fingerprints and run verification records
+/simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_alltoall_os1_lossless_full_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast32_lossless_full_target80cap600KB_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_resource_nack_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto100rtt_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_uet_rto320_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/restoration.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_retx_bypass_cwnd_20260915/source_snapshot_sha256.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/build.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/restoration.json
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_uet_snduna_bypass_cwnd_20260915/source_snapshot_sha256.json
+
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/result/
+/simulation/mix/mpeval_nsdi27_rxbuf_incast64_lossless_full_target80cap600KB_20260915/uet_build.json
+
+# 85 Gbps full buffer sweep outputs
+/simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/**/result/
+/simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/*.log
+/simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/summary.csv
+/simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/validation.json
+/simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/figures/
+
+# Six-scenario 600 KB results
+/simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf600KB_20260916/**/result/
+/simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf600KB_20260916/*.log
+/simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf600KB_20260916/summary.csv
+/simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf600KB_20260916/validation.json
+/simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf600KB_20260916/figures/
+
+paper_figure
+arxiv_figure

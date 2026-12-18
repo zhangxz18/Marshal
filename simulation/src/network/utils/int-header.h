@@ -54,6 +54,8 @@ public:
 				lineRate=3;break;
 			case 400000000000lu:
 				lineRate=4;break;
+			case 40000000000lu:
+				lineRate=5;break;
 			default:
 				printf("Error: IntHeader unknown rate: %lu\n", _rate);
 				break;
@@ -80,7 +82,8 @@ public:
 		NORMAL = 0,
 		TS = 1,
 		PINT = 2,
-		NONE
+		POSEIDON = 3,
+		NONE,
 	};
 	static Mode mode;
 	static int pint_bytes;
@@ -98,6 +101,11 @@ public:
 				uint8_t power_lo8, power_hi8;
 			};
 		}pint;
+		struct {
+			IntHop poseidon_hop[maxHop];
+			uint64_t poseidon_pts;
+			uint16_t poseidon_nhop;
+		};
 	};
 
 	IntHeader();

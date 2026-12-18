@@ -76,6 +76,10 @@ private:
   uint16_t m_sport, m_dport;
   uint32_t m_win; // bound of on-the-fly packets
   uint64_t m_baseRtt; // base Rtt
+  uint64_t m_early_stop_time;
+  uint64_t m_fixed_rate_bps;
+  uint64_t m_initial_allowed_bytes;
+  bool m_singlePathOnly;
 };
 
 } // namespace ns3

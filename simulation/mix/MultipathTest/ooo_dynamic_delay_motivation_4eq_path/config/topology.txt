@@ -1,0 +1,34 @@
+30 6 32
+0 1 2 3 4 5
+0 2 100Gbps 0.002ms 0
+0 3 100Gbps 0.002ms 0
+0 4 100Gbps 0.002ms 0
+0 5 100Gbps 0.002ms 0
+1 2 100Gbps 0.002ms 0
+1 3 100Gbps 0.002ms 0
+1 4 100Gbps 0.002ms 0
+1 5 100Gbps 0.002ms 0
+6 0 100Gbps 0.002ms 0
+7 0 100Gbps 0.002ms 0
+8 0 100Gbps 0.002ms 0
+9 0 100Gbps 0.002ms 0
+10 1 100Gbps 0.002ms 0
+11 1 100Gbps 0.002ms 0
+12 1 100Gbps 0.002ms 0
+13 1 100Gbps 0.002ms 0
+14 1 100Gbps 0.002ms 0
+15 1 100Gbps 0.002ms 0
+16 1 100Gbps 0.002ms 0
+17 1 100Gbps 0.002ms 0
+18 1 100Gbps 0.002ms 0
+19 1 100Gbps 0.002ms 0
+20 1 100Gbps 0.002ms 0
+21 1 100Gbps 0.002ms 0
+22 1 100Gbps 0.002ms 0
+23 1 100Gbps 0.002ms 0
+24 1 100Gbps 0.002ms 0
+25 1 100Gbps 0.002ms 0
+26 1 100Gbps 0.002ms 0
+27 1 100Gbps 0.002ms 0
+28 1 100Gbps 0.002ms 0
+29 1 100Gbps 0.002ms 0

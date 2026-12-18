@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include "ns3/log.h"
 #include "ns3/enum.h"
+#include "ns3/boolean.h"
 #include "ns3/uinteger.h"
 #include "ns3/double.h"
 #include "ns3/simulator.h"
@@ -41,6 +42,11 @@ namespace ns3 {
 				DoubleValue(1000.0 * 1024 * 1024),
 				MakeDoubleAccessor(&BEgressQueue::m_maxBytes),
 				MakeDoubleChecker<double>())
+			.AddAttribute("StrictLowPrioQ2",
+				"Treat queue 2 as strict low priority.",
+				BooleanValue(false),
+				MakeBooleanAccessor(&BEgressQueue::m_strictLowPrioQ2),
+				MakeBooleanChecker())
 			.AddTraceSource ("BeqEnqueue", "Enqueue a packet in the BEgressQueue. Multiple queue",
 					MakeTraceSourceAccessor (&BEgressQueue::m_traceBeqEnqueue))
 			.AddTraceSource ("BeqDequeue", "Dequeue a packet in the BEgressQueue. Multiple queue",
@@ -56,6 +62,7 @@ namespace ns3 {
 		NS_LOG_FUNCTION_NOARGS();
 		m_bytesInQueueTotal = 0;
 		m_rrlast = 0;
+		m_strictLowPrioQ2 = false;
 		for (uint32_t i = 0; i < fCnt; i++)
 		{
 			m_bytesInQueue[i] = 0;
@@ -108,9 +115,26 @@ namespace ns3 {
 		{
 			if (!found)
 			{
+				bool normalQueueReady = false;
+				if (m_strictLowPrioQ2)
+				{
+					for (uint32_t scan = 1; scan < qCnt; scan++)
+					{
+						if (scan != 2 && !paused[scan] && m_queues[scan]->GetNPackets() > 0)
+						{
+							normalQueueReady = true;
+							break;
+						}
+					}
+				}
 				for (qIndex = 1; qIndex <= qCnt; qIndex++)
 				{
-					if (!paused[(qIndex + m_rrlast) % qCnt] && m_queues[(qIndex + m_rrlast) % qCnt]->GetNPackets() > 0)  //round robin
+					uint32_t candidate = (qIndex + m_rrlast) % qCnt;
+					if (m_strictLowPrioQ2 && normalQueueReady && candidate == 2)
+					{
+						continue;
+					}
+					if (!paused[candidate] && m_queues[candidate]->GetNPackets() > 0)  //round robin
 					{
 						found = true;
 						break;

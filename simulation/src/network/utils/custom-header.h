@@ -113,9 +113,11 @@ public:
 	  struct {
 		  uint16_t fid;
 		  uint8_t qIndex;
-		  uint16_t qfb;
+		  //uint16_t qfb;
+		  uint32_t qfb;
 		  uint8_t ecnBits;
-		  uint16_t total;
+		  //uint16_t total;
+		  uint32_t total;
 	  } cnp;
 	  // qbbHeader
 	  struct {
@@ -131,11 +133,25 @@ public:
 		  uint32_t qlen;
 		  uint8_t qIndex;
 	  } pfc;
+
+    // 
+    struct {
+      uint16_t fid; // i.e. dport, the same as cnp
+      uint8_t qIndex;
+      uint32_t delta_nout; // received packet in the last period
+      uint32_t pps; 
+    } rfp;
   };
 
   uint8_t GetIpv4EcnBits (void) const;
+  bool GetIpv4IsLast(void) const;
+  bool GetIpv4IsPathProbe(void) const;
+  bool GetIpv4IsBwProbe(void) const;
+  static const uint8_t IPV4_PATH_PROBE = 0x08;
+  static const uint8_t IPV4_BW_PROBE = 0x10;
   static uint32_t GetAckSerializedSize(void);
   static uint32_t GetUdpHeaderSize(void); // include udp, seqTs, INT
+  static uint32_t GetRfpSerializedSize(void);
   static uint32_t GetStaticWholeHeaderSize(void); // ppp + ip + udp + int
 };
 
@@ -143,4 +159,3 @@ public:
 
 
 #endif /* CUSTOM_HEADER_H */
-

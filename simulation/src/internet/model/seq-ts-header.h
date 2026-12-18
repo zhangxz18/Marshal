@@ -53,6 +53,8 @@ public:
 
   void SetPG (uint16_t pg);
   uint16_t GetPG () const;
+  void SetForceTs (bool forceTs);
+  bool GetForceTs () const;
 
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
@@ -65,6 +67,7 @@ private:
 
   uint32_t m_seq;
   uint16_t m_pg;
+  bool m_forceTs;
 public:
   IntHeader ih;
 };

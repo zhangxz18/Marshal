@@ -33,10 +33,13 @@ public:
 	void SetRdmaHw(Ptr<RdmaHw> rdma);
 
 	// add a queue pair
-	void AddQueuePair(uint64_t size, uint16_t pg, Ipv4Address _sip, Ipv4Address _dip, uint16_t _sport, uint16_t _dport, uint32_t win, uint64_t baseRtt, Callback<void> notifyAppFinish);
+	void AddQueuePair(uint64_t size, uint16_t pg, Ipv4Address _sip, Ipv4Address _dip, uint16_t _sport, uint16_t _dport, uint32_t win, uint64_t baseRtt, bool singlePathOnly, uint64_t fixedRateBps, uint64_t initialAllowedBytes, Callback<void> notifyAppFinish);
 
 	// callback when qp completes
 	void QpComplete(Ptr<RdmaQueuePair> q);
+
+	// set early stop
+	void SetEarlyStop(uint32_t dip, uint16_t sport, uint16_t pg, uint64_t early_stop_time);
 };
 
 } // namespace ns3

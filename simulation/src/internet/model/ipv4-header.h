@@ -114,6 +114,17 @@ public:
    * \param ecn ECN Type
    */
   void SetEcn (EcnType ecn);
+
+  /**
+   * \brief Set the last packet of a flow in the bit 6 of the TOS field
+   */
+  void SetLastPacket (bool is_last);
+
+  /**
+   * \brief Check if this is the last packet of a flow
+   * \returns true if this is the last packet, false otherwise
+   */
+  bool IsLastPacket (void) const;
   /**
    * This packet is not the last packet of a fragmented ipv4 packet.
    */

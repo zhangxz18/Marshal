@@ -117,6 +117,7 @@ def options(opt):
     opt.load('compiler_cxx')
     opt.load('cflags')
     opt.load('gnu_dirs')
+    opt.load('clang_compilation_database', tooldir=['waf-tools'])
 
     opt.add_option('--cwd',
                    help=('Set the working directory for a program.'),
@@ -279,7 +280,8 @@ def _check_nonfatal(conf, *args, **kwargs):
 
 def configure(conf):
     conf.load('relocation', tooldir=['waf-tools'])
-
+    conf.load('clang_compilation_database', tooldir=['waf-tools'])
+    
     # attach some extra methods
     conf.check_nonfatal = types.MethodType(_check_nonfatal, conf)
     conf.check_compilation_flag = types.MethodType(_check_compilation_flag, conf)

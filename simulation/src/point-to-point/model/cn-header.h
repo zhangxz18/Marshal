@@ -39,7 +39,8 @@ namespace ns3 {
 class CnHeader : public Header 
 {
 public:
-  CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t ecnbits, uint16_t qfb, uint16_t total);
+  CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t ecnbits, uint32_t qfb, uint32_t total);
+  //CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t ecnbits, uint16_t qfb, uint16_t total);
   //CnHeader (const uint16_t fid, uint8_t qIndex, uint8_t qfb);
   CnHeader ();
   virtual ~CnHeader ();
@@ -52,8 +53,8 @@ public:
   /**
    * \param q The quantized feedback value
    */
-  void SetQfb (uint16_t q);
-  void SetTotal (uint16_t t);
+  void SetQfb (uint32_t q);
+  void SetTotal (uint32_t t);
 
 //Getters
   /**
@@ -63,8 +64,8 @@ public:
   /**
    * \return The quantized feedback value
    */
-  uint16_t GetQfb () const;
-  uint16_t GetTotal () const;
+  uint32_t GetQfb () const;
+  uint32_t GetTotal () const;
 
 
   void SetQindex (const uint8_t qIndex);
@@ -90,8 +91,8 @@ private:
   uint8_t m_ecnBits;
   union {
 	  struct {
-		  uint16_t m_qfb;
-		  uint16_t m_total;
+		  uint32_t m_qfb;
+		  uint32_t m_total;
 	  };
 	  uint32_t m_seq;
   };

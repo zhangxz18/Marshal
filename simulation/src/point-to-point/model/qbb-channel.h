@@ -99,6 +99,17 @@ public:
    */
   Time GetDelay (void) const;
 
+  /**
+   * Set the propagation delay only for packets transmitted by src.
+   * The ordinary Delay attribute remains the fallback for the other wire.
+   */
+  void SetDirectionalDelay (Ptr<QbbNetDevice> src, Time delay);
+
+  /**
+   * Clear both per-wire overrides and return to the ordinary Delay attribute.
+   */
+  void ClearDirectionalDelays (void);
+
 protected:
   /*
    * \brief Check to make sure the link is initialized
@@ -127,6 +138,8 @@ private:
   static const int N_DEVICES = 2;
 
   Time          m_delay;
+  Time          m_directionalDelay[N_DEVICES];
+  bool          m_directionalDelaySet[N_DEVICES];
   int32_t       m_nDevices;
 
   /**

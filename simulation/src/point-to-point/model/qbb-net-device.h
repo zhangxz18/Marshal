@@ -35,6 +35,8 @@
 
 namespace ns3 {
 
+class UniformRandomVariable;
+
 class RdmaEgressQueue : public Object{
 public:
 	static const uint32_t qCnt = 8;
@@ -162,6 +164,7 @@ protected:
   bool m_qcnEnabled;
   bool m_dynamicth;
   uint32_t m_pausetime;	//< Time for each Pause
+public:
   bool m_paused[qCnt];	//< Whether a queue paused
 
   //qcn
@@ -199,9 +202,14 @@ public:
 
 	Ptr<RdmaEgressQueue> GetRdmaQueue();
 	void TakeDown(); // take down this device
-	void UpdateNextAvail(Time t);
+  void UpdateNextAvail(Time t);
+  void SetDataErrorStream(int64_t stream);
 
-	TracedCallback<Ptr<const Packet>, Ptr<RdmaQueuePair> > m_traceQpDequeue; // the trace for printing dequeue
+  TracedCallback<Ptr<const Packet>, Ptr<RdmaQueuePair> > m_traceQpDequeue; // the trace for printing dequeue
+
+private:
+  double m_dataErrorRate;
+  Ptr<UniformRandomVariable> m_dataErrorRv;
 };
 
 } // namespace ns3

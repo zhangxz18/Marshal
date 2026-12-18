@@ -40,10 +40,15 @@ public:
 	void ConfigHdrm(uint32_t port, uint32_t size);
 	void ConfigNPort(uint32_t n_port);
 	void ConfigBufferSize(uint32_t size);
+	void ConfigStaticPFC(bool setdynamic, uint32_t threshold);
+
+	uint32_t GetEgressQlen(uint32_t, uint32_t);
+	uint32_t GetIngressQlen(uint32_t, uint32_t);
 
 	// config
 	uint32_t node_id;
 	uint32_t buffer_size;
+	uint32_t ingress_capacity_bytes = 0; // reserve + shared + headroom, per ingress/priority
 	uint32_t pfc_a_shift[pCnt];
 	uint32_t reserve;
 	uint32_t headroom[pCnt];
@@ -52,6 +57,8 @@ public:
 	double pmax[pCnt];
 	uint32_t total_hdrm;
 	uint32_t total_rsrv;
+	bool dynamicPFC;
+	uint32_t Xoff;
 
 	// runtime
 	uint32_t shared_used_bytes;

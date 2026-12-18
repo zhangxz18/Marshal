@@ -57,6 +57,8 @@ QbbChannel::QbbChannel()
 {
   NS_LOG_FUNCTION_NOARGS ();
   m_nDevices = 0;
+  m_directionalDelaySet[0] = false;
+  m_directionalDelaySet[1] = false;
 }
 
 void
@@ -98,13 +100,16 @@ QbbChannel::TransmitStart (
   NS_ASSERT (m_link[1].m_state != INITIALIZING);
 
   uint32_t wire = src == m_link[0].m_src ? 0 : 1;
+  Time propagationDelay =
+      m_directionalDelaySet[wire] ? m_directionalDelay[wire] : m_delay;
 
   Simulator::ScheduleWithContext (m_link[wire].m_dst->GetNode ()->GetId (),
-                                  txTime + m_delay, &QbbNetDevice::Receive,
+                                  txTime + propagationDelay, &QbbNetDevice::Receive,
                                   m_link[wire].m_dst, p);
 
   // Call the tx anim callback on the net device
-  m_txrxQbb (p, src, m_link[wire].m_dst, txTime, txTime + m_delay);
+  m_txrxQbb (p, src, m_link[wire].m_dst, txTime,
+             txTime + propagationDelay);
   return true;
 }
 
@@ -139,6 +144,25 @@ Time
 QbbChannel::GetDelay (void) const
 {
   return m_delay;
+}
+
+void
+QbbChannel::SetDirectionalDelay (Ptr<QbbNetDevice> src, Time delay)
+{
+  NS_ASSERT_MSG (m_nDevices == N_DEVICES,
+                 "Directional delay requires an initialized channel");
+  NS_ASSERT_MSG (src == m_link[0].m_src || src == m_link[1].m_src,
+                 "Directional delay source is not attached to this channel");
+  uint32_t wire = src == m_link[0].m_src ? 0 : 1;
+  m_directionalDelay[wire] = delay;
+  m_directionalDelaySet[wire] = true;
+}
+
+void
+QbbChannel::ClearDirectionalDelays (void)
+{
+  m_directionalDelaySet[0] = false;
+  m_directionalDelaySet[1] = false;
 }
 
 Ptr<QbbNetDevice>

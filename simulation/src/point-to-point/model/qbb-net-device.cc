@@ -22,6 +22,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "ns3/qbb-net-device.h"
+#include <ns3/rdma-hw-lb-algorithm.h>
 #include "ns3/log.h"
 #include "ns3/boolean.h"
 #include "ns3/uinteger.h"
@@ -46,6 +47,7 @@
 #include "ns3/seq-ts-header.h"
 #include "ns3/pointer.h"
 #include "ns3/custom-header.h"
+#include "reliability/rdma-data-loss-tracker.h"
 
 #include <iostream>
 
@@ -83,6 +85,7 @@ namespace ns3 {
 		}
 		if (qIndex >= 0){ // qp
 			Ptr<Packet> p = m_rdmaGetNxtPkt(m_qpGrp->Get(qIndex));
+			if (p == 0) return 0; // selective repeat: no unACKed packet to send
 			m_rrlast = qIndex;
 			m_qlast = qIndex;
 			m_traceRdmaDequeue(p, m_qpGrp->Get(qIndex)->m_pg);
@@ -96,20 +99,72 @@ namespace ns3 {
 		if (!paused[ack_q_idx] && m_ackQ->GetNPackets() > 0)
 			return -1;
 
-		// no pkt in highest priority queue, do rr for each qp
+		// no pkt in highest priority queue, do rr for each qp.
+		// Normal data has priority over ssprobe BW-probe packets across all QPs:
+		// first try to find a QP that can send real data (including the real-data
+		// W+1 credit granted by a probe ACK).  Only when no QP has real data ready
+		// do we allow a QP to send a synthetic BW-probe packet.
 		int res = -1024;
 		uint32_t fcount = m_qpGrp->GetN();
 		uint32_t min_finish_id = 0xffffffff;
 		for (qIndex = 1; qIndex <= fcount; qIndex++){
 			uint32_t idx = (qIndex + m_rrlast) % fcount;
 			Ptr<RdmaQueuePair> qp = m_qpGrp->Get(idx);
-			if (!paused[qp->m_pg] && qp->GetBytesLeft() > 0 && !qp->IsWinBound()){
-				if (m_qpGrp->Get(idx)->m_nextAvail.GetTimeStep() > Simulator::Now().GetTimeStep()) //not available now
+			/*if (!paused[qp->m_pg] && qp->GetBytesLeft() > 0 && !qp->IsWinBound()){
+				if (qp->m_nextAvail.GetTimeStep() > Simulator::Now().GetTimeStep()) //not available now
 					continue;
 				res = idx;
 				break;
 			}else if (qp->IsFinished()){
 				min_finish_id = idx < min_finish_id ? idx : min_finish_id;
+			}*/
+
+			if (qp->m_loadBalancer && !qp->m_loadBalancer->CanSend(qp)) continue;
+			bool canBwProbeDataCredit = qp->HasBwProbeDataCredit();
+			bool hasRetransmission = qp->HasPendingRetransmission();
+			if (!paused[qp->m_pg] && qp->HasEqdsCredit() &&
+				(qp->GetBytesLeft() > 0 || hasRetransmission) &&
+				(hasRetransmission || !qp->IsWinBound() || canBwProbeDataCredit)){
+				if (qp->GetEarlyStop()) {
+					continue;
+				}
+				else if (qp->m_SPUntil.GetTimeStep() > Simulator::Now().GetTimeStep()) {
+						//std::cout<<Simulator::Now().GetSeconds()<<" "<<Ipv4Address(qp->sip)<<" SPUtil: "<<qp->m_SPUntil.GetSeconds()<<std::endl;
+					// This flow/QP is paused by SP
+					continue;
+				}else if(!canBwProbeDataCredit &&
+					((qp->m_nextAvail.GetTimeStep() > Simulator::Now().GetTimeStep()) || ( qp->m_nextAvailBySP.GetTimeStep() > Simulator::Now().GetTimeStep())))
+				{
+					if(qp->m_nextAvail.GetTimeStep() < qp->m_nextAvailBySP.GetTimeStep())
+					{
+						qp->m_SPUntil = qp->m_nextAvailBySP; 
+                                                	//std::cout<<Simulator::Now().GetSeconds()<<" "<<Ipv4Address(qp->sip)<<" SPUtil: "<<qp->m_SPUntil.GetSeconds()<<std::endl;
+					}
+					continue;
+				}
+				res = idx;
+				break;
+				}
+			else if (qp->IsFinished()){
+                                min_finish_id = idx < min_finish_id ? idx : min_finish_id;
+                        }
+
+		}
+		if (res == -1024){
+			for (qIndex = 1; qIndex <= fcount; qIndex++){
+				uint32_t idx = (qIndex + m_rrlast) % fcount;
+				Ptr<RdmaQueuePair> qp = m_qpGrp->Get(idx);
+				if (!paused[qp->m_pg] && qp->GetBytesLeft() > 0 &&
+					qp->HasBwProbeToSend()){
+					if (qp->GetEarlyStop()) {
+						continue;
+					}
+					else if (qp->m_SPUntil.GetTimeStep() > Simulator::Now().GetTimeStep()) {
+						continue;
+					}
+					res = idx;
+					break;
+				}
 			}
 		}
 
@@ -180,7 +235,7 @@ namespace ns3 {
 				MakeBooleanChecker())
 			.AddAttribute("QcnEnabled",
 				"Enable the generation of PAUSE packet.",
-				BooleanValue(false),
+				BooleanValue(true),
 				MakeBooleanAccessor(&QbbNetDevice::m_qcnEnabled),
 				MakeBooleanChecker())
 			.AddAttribute("DynamicThreshold",
@@ -193,6 +248,12 @@ namespace ns3 {
 				UintegerValue(5),
 				MakeUintegerAccessor(&QbbNetDevice::m_pausetime),
 				MakeUintegerChecker<uint32_t>())
+			.AddAttribute("DataErrorRate",
+				"Independent per-packet error rate applied only to RDMA data; "
+				"the packet at sequence zero is always exempt.",
+				DoubleValue(0.0),
+				MakeDoubleAccessor(&QbbNetDevice::m_dataErrorRate),
+				MakeDoubleChecker<double>(0.0, 1.0))
 			.AddAttribute ("TxBeQueue", 
 					"A queue to use as the transmit queue in the device.",
 					PointerValue (),
@@ -227,6 +288,13 @@ namespace ns3 {
 		}
 
 		m_rdmaEQ = CreateObject<RdmaEgressQueue>();
+		m_dataErrorRv = CreateObject<UniformRandomVariable>();
+	}
+
+	void
+		QbbNetDevice::SetDataErrorStream(int64_t stream)
+	{
+		m_dataErrorRv->SetStream(stream);
 	}
 
 	QbbNetDevice::~QbbNetDevice()
@@ -273,6 +341,7 @@ namespace ns3 {
 				// a qp dequeue a packet
 				Ptr<RdmaQueuePair> lastQp = m_rdmaEQ->GetQp(qIndex);
 				p = m_rdmaEQ->DequeueQindex(qIndex);
+				if (p == 0) return; // selective repeat: no unACKed packet to send
 
 				// transmit
 				m_traceQpDequeue(p, lastQp);
@@ -285,12 +354,29 @@ namespace ns3 {
 				Time t = Simulator::GetMaximumSimulationTime();
 				for (uint32_t i = 0; i < m_rdmaEQ->GetFlowCount(); i++){
 					Ptr<RdmaQueuePair> qp = m_rdmaEQ->GetQp(i);
-					if (qp->GetBytesLeft() == 0)
+					if (qp->GetEarlyStop())
 						continue;
-					t = Min(qp->m_nextAvail, t);
+					if (qp->GetBytesLeft() == 0 &&
+						!qp->HasPendingRetransmission() &&
+						!qp->HasBwProbeToSend())
+						continue;
+					//t = Min(qp->m_nextAvail, t);
+					t = Min(Max(qp->m_nextAvail, qp->m_SPUntil),t);
 				}
 				if (m_nextSend.IsExpired() && t < Simulator::GetMaximumSimulationTime() && t > Simulator::Now()){
+					//std::cout<<Simulator::Now().GetMicroSeconds()<<" "<<Simulator::GetMaximumSimulationTime().GetMicroSeconds()<<" "<<t.GetMicroSeconds()<<" m_node->GetType()"<<m_node->GetNodeType()<<std::endl;
 					m_nextSend = Simulator::Schedule(t - Simulator::Now(), &QbbNetDevice::DequeueAndTransmit, this);
+				}
+				else
+				{
+					if(t <= Simulator::Now())
+					{
+						//std::cout<<Simulator::Now().GetMicroSeconds()<<" "<<Simulator::GetMaximumSimulationTime().GetMicroSeconds()<<" "<<t.GetMicroSeconds()<<std::endl;
+					}
+					else if(t >= Simulator::GetMaximumSimulationTime())
+					{
+						//std::cout<<Simulator::Now().GetMicroSeconds()<<" !!!"<<std::endl;
+					}
 				}
 			}
 			return;
@@ -322,9 +408,14 @@ namespace ns3 {
 					Time t = Simulator::GetMaximumSimulationTime();
 					for (uint32_t i = 0; i < m_rdmaEQ->GetFlowCount(); i++){
 						Ptr<RdmaQueuePair> qp = m_rdmaEQ->GetQp(i);
-						if (qp->GetBytesLeft() == 0)
+						if (qp->GetEarlyStop())
 							continue;
-						t = Min(qp->m_nextAvail, t);
+						if (qp->GetBytesLeft() == 0 &&
+							!qp->HasPendingRetransmission() &&
+							!qp->HasBwProbeToSend())
+							continue;
+						//t = Min(qp->m_nextAvail, t);
+						t = Min(Max(qp->m_nextAvail, qp->m_SPUntil), t);
 					}
 					if (m_nextSend.IsExpired() && t < Simulator::GetMaximumSimulationTime() && t > Simulator::Now()){
 						m_nextSend = Simulator::Schedule(t - Simulator::Now(), &QbbNetDevice::DequeueAndTransmit, this);
@@ -343,15 +434,38 @@ namespace ns3 {
 		m_paused[qIndex] = false;
 		NS_LOG_INFO("Node " << m_node->GetId() << " dev " << m_ifIndex << " queue " << qIndex <<
 			" resumed at " << Simulator::Now().GetSeconds());
+		if(m_node->GetNodeType() != 0)
+		{
+			m_node->SwitchNotifyRESUME(m_ifIndex, qIndex); // for TCD, add by yiran
+		}
 		DequeueAndTransmit();
 	}
 
 	void
-		QbbNetDevice::Receive(Ptr<Packet> packet)
+	QbbNetDevice::Receive(Ptr<Packet> packet)
 	{
 		NS_LOG_FUNCTION(this << packet);
 		if (!m_linkUp){
 			m_traceDrop(packet, 0);
+			return;
+		}
+
+		CustomHeader ch(CustomHeader::L2_Header | CustomHeader::L3_Header | CustomHeader::L4_Header);
+		ch.getInt = 1; // parse INT header
+		packet->PeekHeader(ch);
+		if (m_dataErrorRate > 0.0 && ch.l3Prot == 0x11 &&
+			!ch.GetIpv4IsBwProbe() && ch.udp.seq != 0 &&
+			m_dataErrorRv->GetValue() < m_dataErrorRate)
+		{
+			RdmaDataAttemptTag attemptTag;
+			uint32_t attemptId = 0;
+			if (packet->PeekPacketTag(attemptTag)) {
+				attemptId = attemptTag.GetAttemptId();
+			}
+			RdmaDataLossTracker::MarkDrop(
+				ch.sip, ch.dip, ch.udp.sport, ch.udp.dport, ch.udp.pg,
+				ch.udp.seq, attemptId, RdmaDataLossTracker::LINK_DROP);
+			m_phyRxDropTrace(packet);
 			return;
 		}
 
@@ -366,13 +480,14 @@ namespace ns3 {
 		}
 
 		m_macRxTrace(packet);
-		CustomHeader ch(CustomHeader::L2_Header | CustomHeader::L3_Header | CustomHeader::L4_Header);
-		ch.getInt = 1; // parse INT header
-		packet->PeekHeader(ch);
 		if (ch.l3Prot == 0xFE){ // PFC
 			if (!m_qbbEnabled) return;
 			unsigned qIndex = ch.pfc.qIndex;
 			if (ch.pfc.time > 0){
+				//if(Simulator::Now().GetSeconds()>2 && m_paused[qIndex] == true)
+				//{
+					//std::cout<<"still receive pause! "<< m_node->GetNodeType()<< std::endl;
+				//}
 				m_tracePfc(1);
 				m_paused[qIndex] = true;
 			}else{
@@ -407,6 +522,7 @@ namespace ns3 {
 	}
 
 	void QbbNetDevice::SendPfc(uint32_t qIndex, uint32_t type){
+        if (!m_qbbEnabled) return;
 		Ptr<Packet> p = Create<Packet>(0);
 		PauseHeader pauseh((type == 0 ? m_pausetime : 0), m_queue->GetNBytes(qIndex), qIndex);
 		p->AddHeader(pauseh);
@@ -451,6 +567,9 @@ namespace ns3 {
 		Time txTime = Seconds(m_bps.CalculateTxTime(p->GetSize()));
 		Time txCompleteTime = txTime + m_tInterframeGap;
 		NS_LOG_LOGIC("Schedule TransmitCompleteEvent in " << txCompleteTime.GetSeconds() << "sec");
+		if(m_node->GetNodeType() == 0){
+		//std::cout<<Simulator::Now().GetMicroSeconds()<< " Schedule TransmitCompleteEvent in " << txCompleteTime.GetSeconds() << "sec"<<std::endl;
+		}
 		Simulator::Schedule(txCompleteTime, &QbbNetDevice::TransmitComplete, this);
 
 		bool result = m_channel->TransmitStart(p, this, txTime);
@@ -473,6 +592,8 @@ namespace ns3 {
 
    void QbbNetDevice::NewQp(Ptr<RdmaQueuePair> qp){
 	   qp->m_nextAvail = Simulator::Now();
+	   qp->m_nextAvailBySP = Simulator::Now();
+	   qp->m_SPUntil = Simulator::Now();
 	   DequeueAndTransmit();
    }
    void QbbNetDevice::ReassignedQp(Ptr<RdmaQueuePair> qp){

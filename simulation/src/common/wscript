@@ -1,0 +1,23 @@
+## -*- Mode: python; py-indent-offset: 4; indent-tabs-mode: nil; coding: utf-8; -*-
+
+
+def build(bld):
+    module = bld.create_ns3_module('common')
+    module.source = [
+        ]
+
+    # module_test = bld.create_ns3_module_test_library('point-to-point')
+    # module_test.source = [
+    #     'test/point-to-point-test.cc',
+    #     ]
+
+    headers = bld(features='ns3header')
+    headers.module = 'common'
+    headers.source = [
+        'common.h',
+        ]
+
+    # if (bld.env['ENABLE_EXAMPLES']):
+    #     bld.recurse('examples')
+
+    bld.ns3_python_bindings()

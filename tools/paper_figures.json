@@ -1,0 +1,1265 @@
+[
+  {
+    "number": 3,
+    "title": "Synchronized flows",
+    "description": "16 个发送端同步启动，比较 MP-RDMA、Falcon 与 Ideal 的路径队列及 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/16to4_4eq_path"
+    ],
+    "draw": [
+      "analysis/draw_16to4_paper_wide_combined_queue_ooo.py",
+      "--zoom-path-queues",
+      "--output-name",
+      "paper_16to4_wide_combined_queue_ooo_path_zoom"
+    ],
+    "pdf": "simulation/mix/MultipathTest/16to4_4eq_path/result/paper_ooo_figures/paper_16to4_wide_combined_queue_ooo_path_zoom.pdf",
+    "paper_pdf": "fap_paper/figs/analysis/paper_16to4_wide_combined_queue_ooo_path_zoom.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_falcon.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_ideal.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_ideal.txt"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Persistent delay difference",
+    "description": "四条物理路径中一条增加 0–25 µs 双向延迟，比较稳定期最大 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path"
+    ],
+    "draw": [
+      "analysis/paper_figure_adapters.py",
+      "dynamic"
+    ],
+    "pdf": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/ooo_max_vs_dynamic_delay_with_mprdma_skip_sum_once.pdf",
+    "paper_pdf": "fap_paper/figs/analysis/ooo_max_vs_dynamic_delay_with_mprdma_skip_sum_once.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay0us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay0us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay0us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay0us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay0us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay0us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay0us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay0us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay5us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay5us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay5us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay5us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay5us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay5us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay5us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay5us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay10us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay10us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay10us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay10us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay10us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay10us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay10us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay10us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay15us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay15us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay15us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay15us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay15us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay15us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay15us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay15us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay20us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay20us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay20us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay20us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay20us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay20us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay20us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay20us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay25us_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay25us_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay25us_falcon.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay25us_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay25us_ideal.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay25us_ideal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/config/config_delay25us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_delay_motivation_4eq_path/result/log_delay25us_fpcc_deficit_ssprobe_pru_ooo_send_rateopt_skip_sum_once.txt"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Datacenter traffic patterns",
+    "description": "All-to-All、32-to-1 Incast、Permutation 在 OS1/OS4-prune 下的 JCT speedup 与 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_speedup_nic_ood_combined.py",
+      "--input-dir",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915",
+      "--output-base",
+      "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/figures/nsdi27_lossless_speedup_nic_ood_combined"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/figures/nsdi27_lossless_speedup_nic_ood_combined.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale_entire/nsdi27_lossless_speedup_nic_ood_combined.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os1_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_alltoall_os4_prune_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/config/config_h320_incast_os1_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os1_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_incast_os4_prune_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os1_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_lossless_transport_rxbuf1200KB_rxfix_20260915/h320_permutation_os4_prune_s1/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Datacenter workload traces",
+    "description": "WebSearch 与 CacheFollower 在 50%/80% 负载下的 FCT 和 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1",
+      "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1",
+      "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1",
+      "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_fct_nic_ood_combined.py"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27/figures/nsdi27_fct_nic_ood_combined.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale/nsdi27_fct_nic_ood_combined.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/config/config_h320_websearch_os4_prune_load50_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load50_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/config/config_h320_websearch_os4_prune_load80_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_websearch_os4_prune_load80_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/config/config_h320_cachefollower_os4_prune_load50_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load50_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/config/config_h320_cachefollower_os4_prune_load80_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_cachefollower_os4_prune_load80_s1/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Heterogeneous networks",
+    "description": "比较动态带宽、动态链路延迟和单路径背景流三种异构场景。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1",
+      "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1",
+      "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_hetero_summary.py",
+      "--suite",
+      "dynamic",
+      "--layout",
+      "compact"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_hetero/figures/nsdi27_hetero_dynamic_speedup_nic_ood_combined_compact.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale/nsdi27_hetero_dynamic_speedup_nic_ood_combined_compact.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/config/config_h320_alltoall_os1_dyn_asym10_t2020ms_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_asym10_t2020ms_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/config/config_h320_alltoall_os1_dyn_delay1x21_t2020ms_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_dyn_delay1x21_t2020ms_s1/result/log_adaptive.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/config/config_h320_alltoall_os1_bg128_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_hetero/h320_alltoall_os1_bg128_s1/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "title": "Receiver buffer sweep",
+    "description": "250-server fat-tree 中 4-to-1 incast 加 85 Gb/s 背景流，扫描 NIC 重排缓冲区容量。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916"
+    ],
+    "draw": [
+      "analysis/paper_figure_adapters.py",
+      "buffer"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/figures/incast4_background_os1_buffer.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale_entire/incast4_background_os1_buffer.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/32KB/adaptive/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/64KB/adaptive/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/128KB/adaptive/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/256KB/adaptive/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/512KB/adaptive/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/marshal/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/marshal/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/ecmp/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/ecmp/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/mprdma/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/mprdma/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/falcon/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/falcon/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/nscc/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/nscc/result/log.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/adaptive/config.txt",
+        "log": "simulation/mix/mpeval_nsdi27_incast4_background85_fat250_full_20260916/1200KB/adaptive/result/log.txt"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Transport loss recovery",
+    "description": "0.1% 每链路数据丢包下，各 transport 的平均恢复延迟与伪重传比例。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100",
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_irn320us",
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_uet_sleek100us"
+    ],
+    "draw": [
+      "analysis/paper_figure_adapters.py",
+      "recovery"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/figures/nsdi27_transport_recovery_combined_os1.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale/nsdi27_transport_recovery_combined_os1.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/config/config_alltoall_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_irn320us/alltoall/config/config_alltoall_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_irn320us/alltoall/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/config/config_alltoall_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/config/config_alltoall_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_uet_sleek100us/alltoall/config/config_alltoall_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_uet_sleek100us/alltoall/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/config/config_alltoall_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_transport_recovery_rto100/alltoall/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Marshal recovery mechanisms",
+    "description": "比较 Marshal 使用 ER4、ER8、流级/路径级 RACK-TLP 与 RTO 的恢复延迟。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery",
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery_er4"
+    ],
+    "draw": [
+      "analysis/draw_marshal_recovery.py",
+      "--delay-only",
+      "--methods",
+      "er4",
+      "er8",
+      "rack_flow",
+      "rack_path",
+      "rto",
+      "--er4-input-dir",
+      "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery_er4"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/figures/nsdi27_marshal_recovery_retx_delay_os1.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale/nsdi27_marshal_recovery_retx_delay_os1.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/er8/config/config_er8_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/er8/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rack_flow/config/config_rack_flow_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rack_flow/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rack_path/config/config_rack_path_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rack_path/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rto/config/config_rto_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery/rto/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery_er4/er4/config/config_er4_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_alltoall_os1_marshal_recovery_er4/er4/result/log_marshal.txt"
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "title": "Incast fairness",
+    "description": "32-to-1 incast 各流吞吐量除以本算法平均吞吐量后的分布。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1"
+    ],
+    "draw": [
+      "analysis/paper_figure_adapters.py",
+      "fairness"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27/figures/nsdi27_incast32_throughput_fairness.pdf",
+    "paper_pdf": "fap_paper/figs/eval/largescale/nsdi27_incast32_throughput_fairness.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/config/config_h320_incast_os1_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_incast_os1_s1/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "title": "Sender churn",
+    "description": "发送端加入/退出时，观察受影响路径的队列和利用率收敛。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn"
+    ],
+    "draw": [
+      "analysis/draw_32to4_sender_churn.py",
+      "--result-dir",
+      "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/result",
+      "--log-suffix",
+      "_initial4",
+      "--target-port",
+      "1",
+      "--target-next-hop",
+      "2",
+      "--transient-flows",
+      "32",
+      "--pru-nodes",
+      "6",
+      "7",
+      "8",
+      "9",
+      "--output-base",
+      "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/result/sender_churn_initial4_queue_util"
+    ],
+    "pdf": "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/result/sender_churn_initial4_queue_util.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/sender_churn_initial4_queue_util.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/config/config_32to4_4eq_path_sender_churn_initial4_marshal.txt",
+        "log": "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/result/log_marshal_initial4.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/config/config_32to4_4eq_path_sender_churn_initial4_falcon.txt",
+        "log": "simulation/mix/MultipathTest/32to4_4eq_path_sender_churn/result/log_falcon_initial4.txt"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "title": "Stable path queues",
+    "description": "比较同步流启动后 0–1.5 ms 内的路径队列包络。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/16to4_4eq_path"
+    ],
+    "draw": [
+      "analysis/draw_16to4_paper_queue_envelope_overall.py"
+    ],
+    "pdf": "simulation/mix/MultipathTest/16to4_4eq_path/result/paper_ooo_figures/paper_16to4_queue_envelope_overall.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/paper_16to4_queue_envelope_overall.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_fpcc_deficit_ssprobe_pru_ooo_send_rateopt.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_fpcc_deficit_ssprobe_pru_ooo_send_rateopt.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_mprdma.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path/config/config_16to4_4eq_path_falcon.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path/result/log_falcon.txt"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "title": "Packet scheduling",
+    "description": "逐步增加前向路径延迟，比较启用/禁用 packet scheduler 时的 OOD。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation"
+    ],
+    "draw": [
+      "analysis/draw_ooo_dynamic_delay_steps_skip_ood.py",
+      "--figure-height",
+      "2.4"
+    ],
+    "pdf": "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation/result/delay_steps_marshal_skip_ood_timeseries.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/delay_steps_marshal_skip_ood_timeseries.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation/config/config_delay_steps_marshal_skiptrace.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation/result/log_delay_steps_marshal_skiptrace.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation/config/config_delay_steps_marshal_wo_skip.txt",
+        "log": "simulation/mix/MultipathTest/ooo_dynamic_forward_delay_motivation/result/log_delay_steps_marshal_wo_skip.txt"
+      }
+    ],
+    "pdf_page_size": [
+      268.0,
+      190.0119171142578
+    ],
+    "layout_source": "731067b:tools/prepare_deepdive_figure_row.py"
+  },
+  {
+    "number": 21,
+    "title": "Component ablation",
+    "description": "Permutation OS1 下比较控制器、deficit 调度和 probing 的贡献。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1"
+    ],
+    "draw": [
+      "analysis/paper_figure_adapters.py",
+      "ablation",
+      "--paper-row"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27/figures/nsdi27_permutation_os1_ablation_nic_ood.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/nsdi27_permutation_os1_ablation_nic_ood.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_swift_rps.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/result/log_swift_rps.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_arcc_random.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/result/log_arcc_random.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_fpcc_deficit.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/result/log_fpcc_deficit.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27/h320_permutation_os1_s1/result/log_marshal.txt"
+      }
+    ],
+    "pdf_page_size": [
+      268.0,
+      190.0119171142578
+    ],
+    "layout_source": "731067b:tools/prepare_deepdive_figure_row.py"
+  },
+  {
+    "number": 22,
+    "title": "Topology scalability",
+    "description": "250/432/686/1024 台服务器下 Marshal 与 Falcon 相对 ECMP 的 speedup 和 p99 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1",
+      "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1",
+      "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1",
+      "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_topology_scalability_combined.py"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_scalability/figures/nsdi27_topology_scalability_speedup_p99_ood.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/nsdi27_topology_scalability_speedup_p99_ood.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/config/config_h250_alltoall_k10_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/config/config_h250_alltoall_k10_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/config/config_h250_alltoall_k10_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h250_alltoall_k10_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/config/config_h432_alltoall_k12_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/config/config_h432_alltoall_k12_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/config/config_h432_alltoall_k12_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h432_alltoall_k12_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/config/config_h686_alltoall_k14_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/config/config_h686_alltoall_k14_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/config/config_h686_alltoall_k14_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h686_alltoall_k14_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/config/config_h1024_alltoall_k16_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/config/config_h1024_alltoall_k16_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/config/config_h1024_alltoall_k16_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_scalability/h1024_alltoall_k16_os1_s1/result/log_falcon.txt"
+      }
+    ],
+    "pdf_page_size": [
+      268.0,
+      217.81192016601562
+    ],
+    "layout_source": "731067b:tools/prepare_deepdive_figure_row.py"
+  },
+  {
+    "number": 23,
+    "title": "Parameter sensitivity",
+    "description": "扫描更新周期和目标排队时延，展示吞吐量与最大 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p01_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p04_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p1_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p2_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p5_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p01_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p04_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p1_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p2_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p5_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p01_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p04_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p1_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p2_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p5_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p01_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p04_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p1_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p2_s1",
+      "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p5_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_parameter_sensitivity.py"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/figures/nsdi27_marshal_parameter_sensitivity_max_ood.pdf",
+    "paper_pdf": "fap_paper/figs/eval/deepdive/nsdi27_marshal_parameter_sensitivity_max_ood.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p01_s1/config/config_h320_alltoall_os1_tu0p25_tauq0p01_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p01_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p04_s1/config/config_h320_alltoall_os1_tu0p25_tauq0p04_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p04_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p1_s1/config/config_h320_alltoall_os1_tu0p25_tauq0p1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p2_s1/config/config_h320_alltoall_os1_tu0p25_tauq0p2_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p2_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p5_s1/config/config_h320_alltoall_os1_tu0p25_tauq0p5_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p25_tauq0p5_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p01_s1/config/config_h320_alltoall_os1_tu0p5_tauq0p01_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p01_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p04_s1/config/config_h320_alltoall_os1_tu0p5_tauq0p04_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p04_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p1_s1/config/config_h320_alltoall_os1_tu0p5_tauq0p1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p2_s1/config/config_h320_alltoall_os1_tu0p5_tauq0p2_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p2_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p5_s1/config/config_h320_alltoall_os1_tu0p5_tauq0p5_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p5_tauq0p5_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p01_s1/config/config_h320_alltoall_os1_tu0p75_tauq0p01_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p01_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p04_s1/config/config_h320_alltoall_os1_tu0p75_tauq0p04_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p04_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p1_s1/config/config_h320_alltoall_os1_tu0p75_tauq0p1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p2_s1/config/config_h320_alltoall_os1_tu0p75_tauq0p2_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p2_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p5_s1/config/config_h320_alltoall_os1_tu0p75_tauq0p5_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu0p75_tauq0p5_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p01_s1/config/config_h320_alltoall_os1_tu1_tauq0p01_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p01_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p04_s1/config/config_h320_alltoall_os1_tu1_tauq0p04_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p04_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p1_s1/config/config_h320_alltoall_os1_tu1_tauq0p1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p2_s1/config/config_h320_alltoall_os1_tu1_tauq0p2_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p2_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p5_s1/config/config_h320_alltoall_os1_tu1_tauq0p5_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_parameter_sensitivity/h320_alltoall_os1_tu1_tauq0p5_s1/result/log_marshal.txt"
+      }
+    ],
+    "pdf_page_size": [
+      268.0,
+      217.81192016601562
+    ],
+    "layout_source": "731067b:tools/prepare_deepdive_figure_row.py"
+  },
+  {
+    "number": 25,
+    "title": "RTT fairness",
+    "description": "三个不同基础 RTT 的流依次加入和退出时的吞吐量曲线。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1"
+    ],
+    "draw": [
+      "analysis/draw_nsdi27_rtt_fairness.py",
+      "--with-departures",
+      "--interval-ms",
+      "100"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_rtt_fairness/figures/nsdi27_rtt_fairness_departures_throughput.pdf",
+    "paper_pdf": "fap_paper/figs/eval/app/nsdi27_rtt_fairness_departures_throughput.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_ecmp.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_ecmp.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_mprdma.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_mprdma.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_falcon.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_falcon.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_nscc.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_nscc.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/config/config_h250_incast_rtt_fairness_departures_os1_s1_adaptive.txt",
+        "log": "simulation/mix/mpeval_nsdi27_rtt_fairness/h250_incast_rtt_fairness_departures_os1_s1/result/log_adaptive.txt"
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "title": "EQDS comparison",
+    "description": "使用 paced RTS、随机喷洒版本的 EQDS，对比 JCT 和 NIC OOD。",
+    "data_dirs": [
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os1_s1",
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os4_prune_s1",
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os1_s1",
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os4_prune_s1",
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os1_s1",
+      "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os4_prune_s1"
+    ],
+    "draw": [
+      "analysis/draw_eqds_marshal.py",
+      "--compact"
+    ],
+    "pdf": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/figures/eqds_rts_marshal_jct_ood_compact.pdf",
+    "paper_pdf": "fap_paper/figs/eval/app/eqds_rts_marshal_jct_ood_compact.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os1_s1/config/config_h320_alltoall_os1_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os1_s1/result/log_eqds.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os4_prune_s1/config/config_h320_alltoall_os4_prune_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_alltoall_os4_prune_s1/result/log_eqds.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os1_s1/config/config_h320_incast_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os1_s1/config/config_h320_incast_os1_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os1_s1/result/log_eqds.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os4_prune_s1/config/config_h320_incast_os4_prune_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_incast_os4_prune_s1/result/log_eqds.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os1_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os1_s1/config/config_h320_permutation_os1_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os1_s1/result/log_eqds.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_marshal.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os4_prune_s1/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os4_prune_s1/config/config_h320_permutation_os4_prune_s1_eqds.txt",
+        "log": "simulation/mix/mpeval_nsdi27_eqds_rts_paced/h320_permutation_os4_prune_s1/result/log_eqds.txt"
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "title": "Bandwidth changes",
+    "description": "瓶颈链路从 100 降为 25 Gb/s 后恢复，观察队列和利用率。",
+    "data_dirs": [
+      "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn"
+    ],
+    "draw": [
+      "analysis/draw_16to4_link_rate_churn.py"
+    ],
+    "pdf": "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn/result/link_rate_churn_queue_util.pdf",
+    "paper_pdf": "fap_paper/figs/eval/app/link_rate_churn_queue_util.pdf",
+    "jobs": [
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn/config/config_16to4_4eq_path_link_rate_churn_marshal.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn/result/log_marshal.txt"
+      },
+      {
+        "config": "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn/config/config_16to4_4eq_path_link_rate_churn_falcon.txt",
+        "log": "simulation/mix/MultipathTest/16to4_4eq_path_link_rate_churn/result/log_falcon.txt"
+      }
+    ]
+  }
+]

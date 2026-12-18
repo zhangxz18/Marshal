@@ -39,7 +39,10 @@ public:
   void SetSport(uint32_t _sport);
   void SetDport(uint32_t _dport);
   void SetTs(uint64_t ts);
+  void SetForceTs(bool forceTs);
+  bool GetForceTs() const;
   void SetCnp();
+  void SetCnp_TCD(uint8_t);
   void SetIntHeader(const IntHeader &_ih);
 
 //Getters
@@ -53,6 +56,7 @@ public:
   uint16_t GetDport() const;
   uint64_t GetTs() const;
   uint8_t GetCnp() const;
+  uint8_t GetCnp_TCD() const;
 
   static TypeId GetTypeId (void);
   virtual TypeId GetInstanceTypeId (void) const;
@@ -68,6 +72,7 @@ private:
   uint16_t m_pg;
   uint32_t m_seq; // the qbb sequence number.
   IntHeader ih;
+  bool m_forceTs;
   
 };
 

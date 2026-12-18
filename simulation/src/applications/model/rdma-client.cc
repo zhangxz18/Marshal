@@ -27,6 +27,7 @@
 #include "ns3/simulator.h"
 #include "ns3/socket-factory.h"
 #include "ns3/packet.h"
+#include "ns3/boolean.h"
 #include "ns3/uinteger.h"
 #include "ns3/random-variable.h"
 #include "ns3/qbb-net-device.h"
@@ -36,6 +37,7 @@
 #include <ns3/rdma-driver.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 
 namespace ns3 {
 
@@ -87,6 +89,26 @@ RdmaClient::GetTypeId (void)
                    UintegerValue (0),
                    MakeUintegerAccessor (&RdmaClient::m_baseRtt),
                    MakeUintegerChecker<uint64_t> ())
+    .AddAttribute ("EarlyStopTime",
+                   "Early stop time",
+                   UintegerValue (0),
+                   MakeUintegerAccessor (&RdmaClient::m_early_stop_time),
+                   MakeUintegerChecker<uint64_t> ())
+    .AddAttribute ("FixedRateBps",
+                   "A non-zero value fixes this flow's sending rate and bypasses CC rate updates",
+                   UintegerValue (0),
+                   MakeUintegerAccessor (&RdmaClient::m_fixed_rate_bps),
+                   MakeUintegerChecker<uint64_t> ())
+    .AddAttribute ("InitialAllowedBytes",
+                   "Initial job-level send allowance. UINT64_MAX means no job gate",
+                   UintegerValue (UINT64_MAX),
+                   MakeUintegerAccessor (&RdmaClient::m_initial_allowed_bytes),
+                   MakeUintegerChecker<uint64_t> ())
+    .AddAttribute ("SinglePathOnly",
+                   "Force this flow to use a single path regardless of global multipath settings",
+                   BooleanValue (false),
+                   MakeBooleanAccessor (&RdmaClient::m_singlePathOnly),
+                   MakeBooleanChecker ())
   ;
   return tid;
 }
@@ -138,7 +160,13 @@ void RdmaClient::StartApplication (void)
   // get RDMA driver and add up queue pair
   Ptr<Node> node = GetNode();
   Ptr<RdmaDriver> rdma = node->GetObject<RdmaDriver>();
-  rdma->AddQueuePair(m_size, m_pg, m_sip, m_dip, m_sport, m_dport, m_win, m_baseRtt, MakeCallback(&RdmaClient::Finish, this));
+  rdma->AddQueuePair(m_size, m_pg, m_sip, m_dip, m_sport, m_dport, m_win,
+                     m_baseRtt, m_singlePathOnly, m_fixed_rate_bps,
+                     m_initial_allowed_bytes,
+                     MakeCallback(&RdmaClient::Finish, this));
+  if (m_early_stop_time > 0) {
+    rdma->SetEarlyStop(m_dip.Get(), m_sport, m_pg, m_early_stop_time);
+  }
 }
 
 void RdmaClient::StopApplication ()
